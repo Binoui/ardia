@@ -582,6 +582,8 @@ pub struct OpenTab {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct NavigationEntry {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<i32>,
     pub url: String,
     pub title: String,
     #[serde(rename = "committed", deserialize_with = "lenient_bool")]

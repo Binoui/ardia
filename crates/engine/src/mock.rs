@@ -286,6 +286,7 @@ impl MockState {
         };
         if !url.is_empty() {
             tab.history.push(NavigationEntry {
+                id: None,
                 url: url.to_owned(),
                 title: title_for(url),
                 last_committed: true,
@@ -1766,6 +1767,7 @@ impl BrowserEngine for MockBrowserEngine {
                 .iter()
                 .filter(|url| !url.is_empty())
                 .map(|url| NavigationEntry {
+                    id: None,
                     url: url.clone(),
                     title: title_for(url),
                     last_committed: false,
@@ -1995,6 +1997,7 @@ impl BrowserEngine for MockBrowserEngine {
                     };
                     entry.history.truncate(keep);
                     entry.history.push(NavigationEntry {
+                        id: None,
                         url: url.clone(),
                         title: title_for(url),
                         last_committed: true,

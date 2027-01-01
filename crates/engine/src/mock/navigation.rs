@@ -116,6 +116,7 @@ impl MockBrowserEngine {
                 item.last_committed = false;
             }
             entry.history.push(NavigationEntry {
+                id: None,
                 url: url.to_owned(),
                 title: title_for(url),
                 last_committed: true,
